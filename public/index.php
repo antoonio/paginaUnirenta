@@ -10,6 +10,10 @@ if ($path === '/health') {
     exit;
 } elseif ($path === '/' || $path === '/index.php') {
     require_once __DIR__ . '/views/home.php';
+} elseif ($path === '/cotizador') {
+    require_once __DIR__ . '/views/cotizador.php';
+} elseif ($path === '/formatos') {
+    require_once __DIR__ . '/views/formatos.php';
 } elseif ($path === '/aviso-privacidad') {
     require_once __DIR__ . '/views/aviso_privacidad.php';
 } else {

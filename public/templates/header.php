@@ -11,7 +11,12 @@ if ($assetVersion === '') {
 }
 function asset_path(string $path): string {
     global $assetVersion;
-    return htmlspecialchars($path . $assetVersion, ENT_QUOTES, 'UTF-8');
+    $version = $assetVersion;
+    $assetFile = __DIR__ . '/..' . $path;
+    if (is_file($assetFile)) {
+        $version = '?v=' . filemtime($assetFile);
+    }
+    return htmlspecialchars($path . $version, ENT_QUOTES, 'UTF-8');
 }
 ?>
 <!doctype html>
@@ -29,6 +34,12 @@ function asset_path(string $path): string {
     <meta property="og:type" content="website" />
 
     <link rel="stylesheet" crossorigin href="<?= asset_path('/css/style.css') ?>" />
+
+    <?php if (!empty($extraStyles) && is_array($extraStyles)): ?>
+      <?php foreach ($extraStyles as $style): ?>
+        <link rel="stylesheet" crossorigin href="<?= asset_path($style) ?>" />
+      <?php endforeach; ?>
+    <?php endif; ?>
 
     <?php if (!empty($extraPreloadScripts) && is_array($extraPreloadScripts)): ?>
       <?php foreach ($extraPreloadScripts as $script): ?>
